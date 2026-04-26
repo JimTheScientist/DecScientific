@@ -23,8 +23,9 @@ public class MainWindow {
     public MainWindow() {
         JFrame frame = new JFrame();
         JPanel setupPanel = new JPanel();
-        setupPanel.setLayout(new GridLayout());
-        frame.setLayout(null);
+        setupPanel.setLayout(new BoxLayout(setupPanel, BoxLayout.Y_AXIS));
+
+        Dimension preferredSize = new Dimension(200, 30);
 
         JButton independentButton = new JButton("Select Independent");
         independentButton.addActionListener(e -> {
@@ -52,8 +53,12 @@ public class MainWindow {
             );
         });
 
-        independentButton.setBounds(100, 200, 200, 50);
-        dependentButton.setBounds(400, 200, 200, 50);
+        independentButton.setPreferredSize(preferredSize);
+        dependentButton.setPreferredSize(preferredSize);
+
+        independentButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        dependentButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+
         setupPanel.add(independentButton);
         setupPanel.add(dependentButton);
 
@@ -67,34 +72,58 @@ public class MainWindow {
         scalingSelectPanel.add(linearButton);
         scalingSelectPanel.add(logButton);
 
-        scalingSelectPanel.setBounds(0, 300, 400, 400);
+        scalingSelectPanel.setPreferredSize(preferredSize);
         setupPanel.add(scalingSelectPanel);
 
         JTextField minimumText = new JTextField();
         JTextField maximumText = new JTextField();
         JTextField samplesText = new JTextField();
 
-        minimumText.setBounds(100, 350, 50, 50);
-        maximumText.setBounds(150, 350, 50, 50);
-        samplesText.setBounds(200, 350, 50, 50);
+        Dimension textFieldPreferred = new Dimension(100, 20);
 
-        setupPanel.add(minimumText);
-        setupPanel.add(maximumText);
-        setupPanel.add(samplesText);
+        minimumText.setPreferredSize(textFieldPreferred);
+        maximumText.setPreferredSize(textFieldPreferred);
+        samplesText.setPreferredSize(textFieldPreferred);
+
+        JPanel minPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        minPanel.add(new JLabel("Minimum:"));
+        minPanel.add(minimumText);
+
+        JPanel maxPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        maxPanel.add(new JLabel("Maximum:"));
+        maxPanel.add(maximumText);
+
+        JPanel samplesPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        samplesPanel.add(new JLabel("Samples:"));
+        samplesPanel.add(samplesText);
+
+        minPanel.setMaximumSize(preferredSize);
+        maxPanel.setMaximumSize(preferredSize);
+        samplesPanel.setMaximumSize(preferredSize);
+
+        minPanel.setAlignmentY(Component.TOP_ALIGNMENT);
+        maxPanel.setAlignmentY(Component.TOP_ALIGNMENT);
+        samplesPanel.setAlignmentY(Component.TOP_ALIGNMENT);
+
+        setupPanel.add(minPanel);
+        setupPanel.add(maxPanel);
+        setupPanel.add(samplesPanel);
 
         JButton graphButton = new JButton("Graph");
         graphButton.addActionListener(e -> {
 
         });
 
-        graphButton.setBounds(0, 400, 200, 50);
+        graphButton.setPreferredSize(preferredSize);
+        graphButton.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         setupPanel.add(graphButton);
+        setupPanel.add(Box.createVerticalGlue());
 
+        setupPanel.setPreferredSize(preferredSize);
 
-        setupPanel.setBounds(0, 0, 1000,1000);
-
-        frame.add(setupPanel);
+        frame.add(setupPanel, BorderLayout.WEST);
+//        frame.pack();
 
 
         frame.setSize(1000, 600);
