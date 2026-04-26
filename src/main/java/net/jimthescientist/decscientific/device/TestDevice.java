@@ -1,29 +1,35 @@
 package net.jimthescientist.decscientific.device;
 
-import org.reflections.Reflections;
-
 import java.util.ArrayList;
-import java.util.List;
-import java.util.Set;
 import java.util.function.Supplier;
 
 
 public abstract class TestDevice {
-    protected interface MeasurementAction {
+    public interface MeasurementAction {
         String getName();
         double getMeasurement();
     }
 
-    protected interface SetAction {
+    public interface SetAction {
         String getName();
+
+        void setMeasurement(double value);
 
     }
 
-    public abstract String uniqueIdentifier();
+    public abstract String getUniqueIdentifier();
 
     public abstract String getDeviceName();
     private ArrayList<Supplier<MeasurementAction>> measurementActionList = new ArrayList<>();
     private ArrayList<Supplier<SetAction>> setActionList = new ArrayList<>();
+
+    public ArrayList<Supplier<MeasurementAction>> getMeasurementActionList() {
+        return new ArrayList<>(measurementActionList);
+    }
+
+    public ArrayList<Supplier<SetAction>> getSetActionList() {
+        return new ArrayList<>(setActionList);
+    }
 
     protected void registerMeasurementAction(Supplier<MeasurementAction> action) {
         measurementActionList.add(action);

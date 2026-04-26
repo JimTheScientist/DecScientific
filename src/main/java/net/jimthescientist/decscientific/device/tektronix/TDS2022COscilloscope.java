@@ -44,7 +44,7 @@ public class TDS2022COscilloscope extends TestDevice {
     }
 
     @Override
-    public String uniqueIdentifier() {
+    public String getUniqueIdentifier() {
         return uniqueIDN;
     }
 
@@ -71,7 +71,7 @@ public class TDS2022COscilloscope extends TestDevice {
                 new TDS2022COscilloscope(resource);
             }
         } catch (JVisaException e) {
-            throw new RuntimeException(e);
+            System.out.println("Unable to find TDS Devices");
         }
     }
 

@@ -1,6 +1,7 @@
 package net.jimthescientist.decscientific;
 
 import net.jimthescientist.decscientific.device.TestDevice;
+import net.jimthescientist.decscientific.gui.MainWindow;
 import org.reflections.Reflections;
 
 import java.util.ArrayList;
@@ -13,15 +14,18 @@ import java.util.Set;
  * DecScientific is the Decent Scientific software for controlling scientific test and measurement devices.
  */
 public class DecScientific {
-    private static ArrayList<TestDevice> deviceList = new ArrayList<TestDevice>();
+    public static ArrayList<TestDevice> deviceList = new ArrayList<TestDevice>();
 
     public static void main(String[] args) {
 
-        System.out.println("Hello world!");
+        System.out.println("Welcome to DecScientific");
         findDevices();
         for (TestDevice device : deviceList) {
             System.out.println("Loaded: " + device.getDeviceName());
         }
+
+        new MainWindow();
+
 
     }
 
