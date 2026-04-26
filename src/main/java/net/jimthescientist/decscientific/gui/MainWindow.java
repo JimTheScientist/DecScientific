@@ -108,10 +108,26 @@ public class MainWindow {
         setupPanel.add(minPanel);
         setupPanel.add(maxPanel);
         setupPanel.add(samplesPanel);
-
+        GraphPanel graphPanel = new GraphPanel();
+        graphPanel.setPreferredSize(new Dimension(400, 400));
+        frame.add(graphPanel, BorderLayout.EAST);
         JButton graphButton = new JButton("Graph");
         graphButton.addActionListener(e -> {
-
+            SetAction setAction = selectedIndependent.get();
+            MeasurementAction measurementAction = selectedDependent.get();
+            double min = Double.parseDouble(minimumText.getText());
+            double max = Double.parseDouble(maximumText.getText());
+            int samples = Integer.parseInt(samplesText.getText());
+            double[] xData = new double[samples];
+            double[] yData = new double[samples];
+            int count = 0;
+            for (double x = min; x < max; x += ((max-min)/(samples))) {
+                xData[count] = x;
+                setAction.setMeasurement(x);
+                yData[count] = measurementAction.getMeasurement();
+                count++;
+            }
+            graphPanel.setData(xData, yData);
         });
 
         graphButton.setPreferredSize(preferredSize);
@@ -124,6 +140,9 @@ public class MainWindow {
 
         frame.add(setupPanel, BorderLayout.WEST);
 //        frame.pack();
+
+
+
 
 
         frame.setSize(1000, 600);
