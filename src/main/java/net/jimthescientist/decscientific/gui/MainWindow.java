@@ -6,6 +6,7 @@ import net.jimthescientist.decscientific.device.TestDevice.MeasurementAction;
 import net.jimthescientist.decscientific.device.TestDevice.SetAction;
 
 import javax.swing.*;
+import javax.swing.border.Border;
 import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.DefaultTreeCellRenderer;
 import java.awt.*;
@@ -21,6 +22,9 @@ public class MainWindow {
 
     public MainWindow() {
         JFrame frame = new JFrame();
+        JPanel setupPanel = new JPanel();
+        setupPanel.setLayout(new GridLayout());
+        frame.setLayout(null);
 
         JButton independentButton = new JButton("Select Independent");
         independentButton.addActionListener(e -> {
@@ -48,12 +52,52 @@ public class MainWindow {
             );
         });
 
-        independentButton.setBounds(0, 200, 200, 200);
-        dependentButton.setBounds(200, 200, 200, 200);
-        frame.add(independentButton);
-        frame.add(dependentButton);
-        frame.setSize(500, 600);
-        frame.setLayout(null);
+        independentButton.setBounds(100, 200, 200, 50);
+        dependentButton.setBounds(400, 200, 200, 50);
+        setupPanel.add(independentButton);
+        setupPanel.add(dependentButton);
+
+        JRadioButton linearButton = new JRadioButton("Linear");
+        JRadioButton logButton = new JRadioButton("Logarithmic");
+        ButtonGroup scalingGroup = new ButtonGroup();
+        scalingGroup.add(linearButton);
+        scalingGroup.add(logButton);
+
+        JPanel scalingSelectPanel = new JPanel();
+        scalingSelectPanel.add(linearButton);
+        scalingSelectPanel.add(logButton);
+
+        scalingSelectPanel.setBounds(0, 300, 400, 400);
+        setupPanel.add(scalingSelectPanel);
+
+        JTextField minimumText = new JTextField();
+        JTextField maximumText = new JTextField();
+        JTextField samplesText = new JTextField();
+
+        minimumText.setBounds(100, 350, 50, 50);
+        maximumText.setBounds(150, 350, 50, 50);
+        samplesText.setBounds(200, 350, 50, 50);
+
+        setupPanel.add(minimumText);
+        setupPanel.add(maximumText);
+        setupPanel.add(samplesText);
+
+        JButton graphButton = new JButton("Graph");
+        graphButton.addActionListener(e -> {
+
+        });
+
+        graphButton.setBounds(0, 400, 200, 50);
+
+        setupPanel.add(graphButton);
+
+
+        setupPanel.setBounds(0, 0, 1000,1000);
+
+        frame.add(setupPanel);
+
+
+        frame.setSize(1000, 600);
         frame.setVisible(true);
     }
 
