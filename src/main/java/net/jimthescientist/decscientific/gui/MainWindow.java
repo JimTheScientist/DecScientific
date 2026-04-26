@@ -109,8 +109,8 @@ public class MainWindow {
         setupPanel.add(maxPanel);
         setupPanel.add(samplesPanel);
         GraphPanel graphPanel = new GraphPanel();
-        graphPanel.setPreferredSize(new Dimension(400, 400));
-        frame.add(graphPanel, BorderLayout.EAST);
+//        graphPanel.setPreferredSize(new Dimension(400, 400));
+        frame.add(graphPanel, BorderLayout.CENTER);
         JButton graphButton = new JButton("Graph");
         graphButton.addActionListener(e -> {
             SetAction setAction = selectedIndependent.get();
@@ -136,11 +136,10 @@ public class MainWindow {
         setupPanel.add(graphButton);
         setupPanel.add(Box.createVerticalGlue());
 
-        setupPanel.setPreferredSize(preferredSize);
+        setupPanel.setPreferredSize(new Dimension(200, 400));
 
         frame.add(setupPanel, BorderLayout.WEST);
-//        frame.pack();
-
+        frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
 
 

@@ -26,7 +26,7 @@ public class EquationDevice extends TestDevice{
 
         @Override
         public double getMeasurement() {
-            return 5 * independentVariable;
+            return Math.pow(independentVariable, 2);
         }
     }
 

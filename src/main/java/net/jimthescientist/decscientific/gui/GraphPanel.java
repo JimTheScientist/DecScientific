@@ -42,13 +42,16 @@ class GraphPanel extends JPanel {
         // scale factors
         double xScale = (w - 2.0 * padding) / (xMax - xMin);
         double yScale = (h - 2.0 * padding) / (yMax - yMin);
+        g2.setColor(new Color(0, 0, 0));
 
         // draw axes
         g2.drawLine(padding, h - padding, w - padding, h - padding); // x-axis
         g2.drawLine(padding, padding, padding, h - padding);         // y-axis
+        g2.setColor(new Color(255, 0, 0));
 
         // draw data
         for (int i = 0; i < xData.length - 1; i++) {
+
             int x1 = (int) (padding + (xData[i] - xMin) * xScale);
             int y1 = (int) (h - padding - (yData[i] - yMin) * yScale);
 
