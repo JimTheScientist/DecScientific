@@ -7,21 +7,39 @@ import xyz.froud.jvisa.JVisaInstrument;
 import xyz.froud.jvisa.JVisaResourceManager;
 
 import java.util.ArrayList;
+import java.util.Set;
 
 public class SDG1032XPlus extends TestDevice {
-    class MeasureChannelAmplitude implements MeasurementAction {
-        private int channel;
-        public MeasureChannelAmplitude(int channel) {
+
+    class SetChannelFrequency implements SetAction {
+        private final int channel;
+        public SetChannelFrequency(int channel) {
             this.channel = channel;
         }
         @Override
         public String getName() {
-            return "Channel " + this.channel + ": Amplitude";
+            return "Set Channel " + channel + " Frequency";
         }
 
         @Override
-        public double getMeasurement() {
-            return 0;
+        public void setMeasurement(double value) {
+
+        }
+    }
+
+    class SetChannelAmplitude implements SetAction {
+        private final int channel;
+        public SetChannelAmplitude(int channel) {
+            this.channel = channel;
+        }
+        @Override
+        public String getName() {
+            return "Set Channel " + channel + " Amplitude";
+        }
+
+        @Override
+        public void setMeasurement(double value) {
+
         }
     }
 
@@ -37,8 +55,11 @@ public class SDG1032XPlus extends TestDevice {
         System.out.println(identifier + " -> " + idn);
         inst.close();
 
-        registerMeasurementAction(() -> new MeasureChannelAmplitude(1));
-        registerMeasurementAction(() -> new MeasureChannelAmplitude(2));
+        registerSetAction(() -> new SetChannelFrequency(1));
+        registerSetAction(() -> new SetChannelFrequency(2));
+
+        registerSetAction(() -> new SetChannelAmplitude(1));
+        registerSetAction(() -> new SetChannelAmplitude(2));
 
         DecScientific.registerDevice(this);
     }

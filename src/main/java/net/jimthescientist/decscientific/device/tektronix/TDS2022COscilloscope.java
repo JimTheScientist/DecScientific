@@ -16,7 +16,23 @@ public class TDS2022COscilloscope extends TestDevice {
         }
         @Override
         public String getName() {
-            return "Channel " + this.channel + ": Amplitude";
+            return "Channel " + this.channel + " Amplitude";
+        }
+
+        @Override
+        public double getMeasurement() {
+            return 0;
+        }
+    }
+
+    class MeasureChannelFrequency implements MeasurementAction {
+        private final int channel;
+        public MeasureChannelFrequency(int channel) {
+            this.channel = channel;
+        }
+        @Override
+        public String getName() {
+            return "Get Channel " + this.channel + " Frequency";
         }
 
         @Override
@@ -39,6 +55,9 @@ public class TDS2022COscilloscope extends TestDevice {
 
         registerMeasurementAction(() -> new MeasureChannelAmplitude(1));
         registerMeasurementAction(() -> new MeasureChannelAmplitude(2));
+
+        registerMeasurementAction(() -> new MeasureChannelFrequency(1));
+        registerMeasurementAction(() -> new MeasureChannelFrequency(2));
 
         DecScientific.registerDevice(this);
     }
