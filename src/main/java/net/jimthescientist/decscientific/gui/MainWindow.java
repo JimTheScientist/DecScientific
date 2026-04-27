@@ -114,20 +114,29 @@ public class MainWindow {
         JButton graphButton = new JButton("Graph");
         graphButton.addActionListener(e -> {
             SetAction setAction = selectedIndependent.get();
+            setAction.parentDevice.onStartMeasurements();
             MeasurementAction measurementAction = selectedDependent.get();
+            measurementAction.parentDevice.onStartMeasurements();
             double min = Double.parseDouble(minimumText.getText());
             double max = Double.parseDouble(maximumText.getText());
             int samples = Integer.parseInt(samplesText.getText());
             double[] xData = new double[samples];
             double[] yData = new double[samples];
-            int count = 0;
-            for (double x = min; x < max; x += ((max-min)/(samples))) {
+//            int count = 0;
+            double x = min;
+            System.out.println("samples: "+ samples);
+
+//            for (double x = min; x < max; x += ((max-min)/(samples))) {
+            for (int count = 0; count < samples; count++) {
                 xData[count] = x;
                 setAction.setMeasurement(x);
                 yData[count] = measurementAction.getMeasurement();
-                count++;
+                System.out.println(x);
+                x += ((max-min)/(samples));
             }
             graphPanel.setData(xData, yData);
+            setAction.parentDevice.onEndMeasurements();
+            measurementAction.parentDevice.onEndMeasurements();
         });
 
         graphButton.setPreferredSize(preferredSize);

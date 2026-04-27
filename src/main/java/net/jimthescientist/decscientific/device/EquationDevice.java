@@ -4,7 +4,7 @@ import net.jimthescientist.decscientific.DecScientific;
 
 public class EquationDevice extends TestDevice{
     private double independentVariable;
-    class SetIndependent implements SetAction {
+    class SetIndependent extends SetAction {
 
         @Override
         public String getName() {
@@ -17,7 +17,7 @@ public class EquationDevice extends TestDevice{
         }
     }
 
-    class GetDependent implements MeasurementAction {
+    class GetDependent extends MeasurementAction {
 
         @Override
         public String getName() {
@@ -34,6 +34,16 @@ public class EquationDevice extends TestDevice{
         registerSetAction(SetIndependent::new);
         registerMeasurementAction(GetDependent::new);
         DecScientific.registerDevice(this);
+    }
+
+    @Override
+    public void onStartMeasurements() {
+
+    }
+
+    @Override
+    public void onEndMeasurements() {
+
     }
 
     @Override

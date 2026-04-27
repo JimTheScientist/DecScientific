@@ -6,12 +6,9 @@ import xyz.froud.jvisa.JVisaException;
 import xyz.froud.jvisa.JVisaInstrument;
 import xyz.froud.jvisa.JVisaResourceManager;
 
-import java.util.ArrayList;
-import java.util.Set;
-
 public class SDG1032XPlus extends TestDevice {
 
-    class SetChannelFrequency implements SetAction {
+    class SetChannelFrequency extends SetAction {
         private final int channel;
         public SetChannelFrequency(int channel) {
             this.channel = channel;
@@ -23,11 +20,15 @@ public class SDG1032XPlus extends TestDevice {
 
         @Override
         public void setMeasurement(double value) {
-
+            try {
+                inst.write("C" + channel + ":BSWV FRQ,"+value);
+            } catch (JVisaException e) {
+                throw new RuntimeException(e);
+            }
         }
     }
 
-    class SetChannelAmplitude implements SetAction {
+    class SetChannelAmplitude extends SetAction {
         private final int channel;
         public SetChannelAmplitude(int channel) {
             this.channel = channel;
@@ -39,10 +40,14 @@ public class SDG1032XPlus extends TestDevice {
 
         @Override
         public void setMeasurement(double value) {
-
+            try {
+                inst.write("C" + channel + ":BSWV WVTP,SINE,AMP,"+value);
+            } catch (JVisaException e) {
+                throw new RuntimeException(e);
+            }
         }
     }
-
+    private JVisaInstrument inst;
     private String identifier;
     private String uniqueIDN;
     public SDG1032XPlus(String identifier) throws JVisaException {
@@ -62,6 +67,24 @@ public class SDG1032XPlus extends TestDevice {
         registerSetAction(() -> new SetChannelAmplitude(2));
 
         DecScientific.registerDevice(this);
+    }
+
+    @Override
+    public void onStartMeasurements() {
+        try {
+            this.inst = rm.openInstrument(this.identifier);
+        } catch (JVisaException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public void onEndMeasurements() {
+        try {
+            this.inst.close();
+        } catch (JVisaException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override

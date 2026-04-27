@@ -9,23 +9,36 @@ import xyz.froud.jvisa.JVisaResourceManager;
 import java.util.ArrayList;
 
 public class TDS2022COscilloscope extends TestDevice {
-    class MeasureChannelAmplitude implements MeasurementAction {
+    class MeasureChannelAmplitude extends MeasurementAction {
         private int channel;
         public MeasureChannelAmplitude(int channel) {
             this.channel = channel;
         }
         @Override
         public String getName() {
-            return "Channel " + this.channel + " Amplitude";
+            return "Get Channel " + this.channel + " Amplitude";
         }
 
         @Override
         public double getMeasurement() {
-            return 0;
+            double value = 0;
+            try {
+                Thread.sleep(2000);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+            try {
+                String raw = inst.queryString("MEASUrement:MEAS" + channel + ":VALue?");
+                System.out.println(raw);
+                value = Double.parseDouble(raw);
+            } catch (JVisaException e) {
+                throw new RuntimeException(e);
+            }
+            return value;
         }
     }
 
-    class MeasureChannelFrequency implements MeasurementAction {
+    class MeasureChannelFrequency extends MeasurementAction {
         private final int channel;
         public MeasureChannelFrequency(int channel) {
             this.channel = channel;
@@ -40,7 +53,7 @@ public class TDS2022COscilloscope extends TestDevice {
             return 0;
         }
     }
-
+    private JVisaInstrument inst;
     private String identifier;
     private String uniqueIDN;
     public TDS2022COscilloscope(String identifier) throws JVisaException {
@@ -51,6 +64,13 @@ public class TDS2022COscilloscope extends TestDevice {
         String idn = inst.readString();
         this.uniqueIDN = idn;
         System.out.println(identifier + " -> " + idn);
+
+        inst.write(":MEASUrement:MEAS1:SOUrce CH1");
+        inst.write(":MEASUrement:MEAS1:TYPe AMPlitude");
+        inst.write(":MEASUrement:MEAS2:SOUrce CH1");
+        inst.write(":MEASUrement:MEAS2:TYPe FREQuency");
+        inst.queryString("*OPC?");
+
         inst.close();
 
         registerMeasurementAction(() -> new MeasureChannelAmplitude(1));
@@ -60,6 +80,24 @@ public class TDS2022COscilloscope extends TestDevice {
         registerMeasurementAction(() -> new MeasureChannelFrequency(2));
 
         DecScientific.registerDevice(this);
+    }
+
+    @Override
+    public void onStartMeasurements() {
+        try {
+            this.inst = rm.openInstrument(this.identifier);
+        } catch (JVisaException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public void onEndMeasurements() {
+        try {
+            this.inst.close();
+        } catch (JVisaException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override

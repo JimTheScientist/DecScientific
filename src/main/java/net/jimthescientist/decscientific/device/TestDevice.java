@@ -5,18 +5,31 @@ import java.util.function.Supplier;
 
 
 public abstract class TestDevice {
-    public interface MeasurementAction {
-        String getName();
-        double getMeasurement();
+    public abstract class MeasurementAction {
+        public TestDevice parentDevice = TestDevice.this;
+        public abstract String getName();
+        public abstract double getMeasurement();
     }
 
-    public interface SetAction {
-        String getName();
+    public abstract class SetAction {
+        public TestDevice parentDevice = TestDevice.this;
+        public abstract String getName();
 
-        void setMeasurement(double value);
+        public abstract void setMeasurement(double value);
 
     }
 
+    /**
+     * onStartMeasurements() will execute when measurements start.
+     * If using VISA, this is a good place to connect to the instrument.
+     */
+    public abstract void onStartMeasurements();
+
+    /**
+     * onEndMeasurements() will execute when measurements end.
+     * If using VISA, this is a good place to close the instrument.
+     */
+    public abstract void onEndMeasurements();
     public abstract String getUniqueIdentifier();
 
     public abstract String getDeviceName();
